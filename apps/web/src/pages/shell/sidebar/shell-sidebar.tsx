@@ -12,6 +12,7 @@ import {
 } from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import {
+  CalendarDays,
   ContactRound,
   Search,
   SlidersHorizontal,
@@ -334,6 +335,11 @@ export function ShellSidebar({
             open: access?.directory ? () => navigate("/app/doctor-directory") : undefined,
             label: t`Doctor directory`,
             Icon: ContactRound,
+          },
+          {
+            open: access?.leave ? () => navigate("/app/leave") : undefined,
+            label: t`Leave management`,
+            Icon: CalendarDays,
           },
         ].map(({ open, label, Icon }) =>
           open ? (

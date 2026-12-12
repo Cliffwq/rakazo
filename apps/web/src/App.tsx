@@ -19,6 +19,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useMatch,
   useSearchParams,
 } from "react-router-dom";
 import { LoadingState } from "./components/ai/primitives";
@@ -87,6 +88,12 @@ const ArtifactsPage = lazyComponent(() =>
 const DoctorDirectory = lazyComponent(() =>
   import("./pages/hospital/DoctorDirectory").then((m) => m.DoctorDirectory),
 );
+const LeaveDoctorPage = lazyComponent(() =>
+  import("./pages/hospital/leave").then((m) => m.LeaveDoctorPage),
+);
+const LeaveManagerPage = lazyComponent(() =>
+  import("./pages/hospital/leave").then((m) => m.LeaveManagerPage),
+);
 const BoardPage = lazyComponent(() =>
   import("./pages/space/Board").then((module) => module.BoardPage),
 );
@@ -143,11 +150,16 @@ function pageAppSignIn(pathname: string, search: string): string {
 
 export function App() {
   const loadRemoteImages = remoteImagesPreference.use();
+  const leaveSpace = useMatch("/leave/:spaceId")?.params.spaceId;
   return (
     <RemoteImagesContext.Provider value={loadRemoteImages}>
       <LinkFaviconsContext.Provider value={linkFavicons}>
         <ErrorBoundary fallback={<AppFailed />}>
-          {window.location.pathname === SSO_CALLBACK_PATH ? (
+          {leaveSpace ? (
+            <Suspense fallback={<PageLoading />}>
+              <LeaveDoctorPage key={leaveSpace} spaceId={leaveSpace} />
+            </Suspense>
+          ) : window.location.pathname === SSO_CALLBACK_PATH ? (
             <SsoCallbackPage />
           ) : window.location.pathname === "/integrations/callback" ? (
             <IntegrationCallbackPage />
@@ -423,6 +435,7 @@ function SessionApp() {
                   <Route path="/app/artifacts" element={<ArtifactsPage />} />
                   <Route path="/app/artifacts/:artifactId" element={<ArtifactsPage />} />
                   <Route path="/app/doctor-directory" element={<DoctorDirectory />} />
+                  <Route path="/app/leave" element={<LeaveManagerPage />} />
                   <Route path="/app/x/:linkId" element={<NavLinkPage />} />
                 </Route>
               </Route>

@@ -835,7 +835,9 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     {
       prisma,
       actor: sessionActor,
+      email,
       secret: env.encryptionKey,
+      domain: env.hospitalEmailDomain,
     },
     env,
   );
