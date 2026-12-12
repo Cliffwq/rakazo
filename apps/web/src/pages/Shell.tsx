@@ -41,11 +41,13 @@ import { ChatComposerArea } from "./shell/composer/chat-composer-area";
 import { useComposerActions } from "./shell/composer/use-composer-actions";
 import { useComposerMentions } from "./shell/composer/use-composer-mentions";
 import { useComposerModelShortcuts } from "./shell/composer/use-composer-model-shortcuts";
+import { useDraftHandoff } from "./shell/composer/use-draft-handoff";
 import { useReportDraft } from "./shell/composer/use-report-draft";
 import { ComputerOverlay } from "./shell/computers/computer-overlay";
 import { ComputerPanel } from "./shell/computers/computer-panel";
 import { useComputerControls, useComputerState } from "./shell/computers/use-computer";
 import { KeyboardShortcutsDialog } from "./shell/keyboard-shortcuts-dialog";
+import { withRosterShell } from "./shell/roster-shell";
 import { ShellDevicePrompts } from "./shell/shell-device-prompts";
 import { ShellDialogs, useShellDialogs } from "./shell/shell-dialogs";
 import { AppOverlays, SettingsOverlays } from "./shell/shell-overlays";
@@ -60,7 +62,6 @@ import { SnoozedChats } from "./shell/sidebar/snoozed-chats";
 import { useChatSnooze } from "./shell/sidebar/use-chat-snooze";
 import { useMobileSidebar } from "./shell/sidebar/use-mobile-sidebar";
 import { useSidebarExpansion } from "./shell/sidebar/use-sidebar-expansion";
-import { useSidebarScroll } from "./shell/sidebar/use-sidebar-scroll";
 import { useSidebarSearch } from "./shell/sidebar/use-sidebar-search";
 import { useSidebarView } from "./shell/sidebar/use-sidebar-view";
 import { useSnoozeClock } from "./shell/sidebar/use-snooze-clock";
@@ -70,7 +71,6 @@ import {
   useSpaceRoster,
   useSpaceRosterSeed,
 } from "./shell/sidebar/use-space-roster";
-import { useSpaceEpoch } from "./shell/space-switch";
 import { useActiveChat } from "./shell/use-active-chat";
 import { useBotCall } from "./shell/use-bot-call";
 import { useBrowserNotifications } from "./shell/use-browser-notifications";
@@ -87,14 +87,7 @@ import { useShellShortcutActions } from "./shell/use-shell-shortcut-actions";
 import { useShellStatus } from "./shell/use-shell-status";
 import { useSpaceActions } from "./shell/use-space-actions";
 import { useOpenSpaceChat } from "./shell/use-space-switch";
-
-export function ShellPage() {
-  // Reset the Space's shell while keeping the scroll position of the shared roster.
-  const spaceEpoch = useSpaceEpoch();
-  const sidebarScrollRef = useSidebarScroll();
-  return <SpaceShell key={spaceEpoch} sidebarScrollRef={sidebarScrollRef} />;
-}
-
+export const ShellPage = withRosterShell(SpaceShell);
 function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement> }) {
   const { botId, groupId } = useParams();
   const [shellSpaceId] = useState(selectedSpaceId);
@@ -504,6 +497,7 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
     clearReadBoundary: read.clearReadBoundary,
     flushPendingBrowserNotifications,
   });
+  useDraftHandoff(userId, bootstrapMe?.spaceId, active?.id, composer.onAttachmentPick);
   const { sending, sendError, stopRun } = composer;
   const routineList = useRoutineList({
     rpc,
