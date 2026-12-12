@@ -14,6 +14,7 @@ export function initialBootstrapTarget(path: string, desktop: boolean) {
 function botIdFromPath(pathname: string) {
   const segments = pathname.split("/");
   if (
+    segments[2] === "call-requests" ||
     segments[2] === "doctor-directory" ||
     segments[2] === "leave" ||
     isReservedAppSegment(segments[2] ?? "")

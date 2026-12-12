@@ -1,8 +1,8 @@
 import * as z from "zod";
 import { BotSectionSchema, ListedBotSchema } from "../bots/bot.js";
 import { BotAvatarSetSchema } from "../bots/bot-avatar.js";
-import { ComputerModeSchema } from "../computers/computer.js";
 import { NavLinkSchema } from "../clients/nav-links.js";
+import { ComputerModeSchema } from "../computers/computer.js";
 import { Id } from "../ids.js";
 import { LabFeatureSchema } from "../labs.js";
 import { RoutineSchema } from "../routines/routine.js";
@@ -15,6 +15,8 @@ export const MeSchema = z.object({
   developerMode: z.boolean().optional(),
   managedServices: z.boolean().optional(),
   meetingsEnabled: z.boolean().optional(),
+  /** Whether the caller can view and manage call requests in their current Space. */
+  canManageCallRequests: z.boolean().optional(),
   /** The public origin outside services post webhooks to, when the deployment publishes one. */
   inboundOrigin: z.string().optional(),
   maxUploadSizeBytes: z.number().int().positive().optional(),
