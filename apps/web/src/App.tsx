@@ -85,6 +85,12 @@ const NotFoundPage = lazyComponent(() =>
 const ArtifactsPage = lazyComponent(() =>
   import("./pages/space/Artifacts").then((module) => module.ArtifactsPage),
 );
+const DoctorCallRequestsPage = lazyComponent(() =>
+  import("./pages/CallRequests").then((module) => module.DoctorCallRequestsPage),
+);
+const ManagerCallRequestsPage = lazyComponent(() =>
+  import("./pages/CallRequests").then((module) => module.ManagerCallRequestsPage),
+);
 const DoctorDirectory = lazyComponent(() =>
   import("./pages/hospital/DoctorDirectory").then((m) => m.DoctorDirectory),
 );
@@ -150,6 +156,7 @@ function pageAppSignIn(pathname: string, search: string): string {
 
 export function App() {
   const loadRemoteImages = remoteImagesPreference.use();
+  const callRequestPortal = useMatch("/call-requests/:portalId")?.params.portalId;
   const leaveSpace = useMatch("/leave/:spaceId")?.params.spaceId;
   return (
     <RemoteImagesContext.Provider value={loadRemoteImages}>
@@ -158,6 +165,10 @@ export function App() {
           {leaveSpace ? (
             <Suspense fallback={<PageLoading />}>
               <LeaveDoctorPage key={leaveSpace} spaceId={leaveSpace} />
+            </Suspense>
+          ) : callRequestPortal ? (
+            <Suspense fallback={<PageLoading />}>
+              <DoctorCallRequestsPage key={callRequestPortal} portalId={callRequestPortal} />
             </Suspense>
           ) : window.location.pathname === SSO_CALLBACK_PATH ? (
             <SsoCallbackPage />
@@ -434,6 +445,7 @@ function SessionApp() {
                   <Route path="/onboarding/:step?" element={<OnboardingPage />} />
                   <Route path="/app/artifacts" element={<ArtifactsPage />} />
                   <Route path="/app/artifacts/:artifactId" element={<ArtifactsPage />} />
+                  <Route path="/app/call-requests" element={<ManagerCallRequestsPage />} />
                   <Route path="/app/doctor-directory" element={<DoctorDirectory />} />
                   <Route path="/app/leave" element={<LeaveManagerPage />} />
                   <Route path="/app/x/:linkId" element={<NavLinkPage />} />
