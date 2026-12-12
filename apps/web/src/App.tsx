@@ -100,6 +100,11 @@ const LeaveDoctorPage = lazyComponent(() =>
 const LeaveManagerPage = lazyComponent(() =>
   import("./pages/hospital/leave").then((m) => m.LeaveManagerPage),
 );
+const WardAssignmentReviewPage = lazyComponent(() =>
+  import("./pages/ward-assignment/review/WardAssignmentReviewPage").then(
+    (module) => module.WardAssignmentReviewPage,
+  ),
+);
 const BoardPage = lazyComponent(() =>
   import("./pages/space/Board").then((module) => module.BoardPage),
 );
@@ -448,6 +453,7 @@ function SessionApp() {
                   <Route path="/app/call-requests" element={<ManagerCallRequestsPage />} />
                   <Route path="/app/doctor-directory" element={<DoctorDirectory />} />
                   <Route path="/app/leave" element={<LeaveManagerPage />} />
+                  <Route path="/app/ward-assignment/*" element={<WardAssignmentReviewPage />} />
                   <Route path="/app/x/:linkId" element={<NavLinkPage />} />
                 </Route>
               </Route>

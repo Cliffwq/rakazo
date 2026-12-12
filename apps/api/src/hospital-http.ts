@@ -10,6 +10,7 @@ import { doctorAction } from "./hospital-auth.js";
 import { accessFor, directoryAction, duplicatePairs, guard } from "./hospital-directory.js";
 import { leaveAction } from "./hospital-leave.js";
 import { HospitalError, HospitalStore } from "./hospital-store.js";
+import { wardAction } from "./hospital-ward.js";
 import { requestClientIp } from "./http/client-ip.js";
 import type { WebOrigins } from "./web-origins.js";
 import { isAllowedWebOrigin } from "./web-origins.js";
@@ -72,6 +73,8 @@ export function mountHospital(
               leave: rights.canReview,
               ward: rights.canPublish || rights.canDownload,
             };
+          if (["ward", "publish", "download"].includes(action))
+            return wardAction(store, state, actor.userId, rights, action, input);
           if (["leave", "review", "settings", "proxy"].includes(action)) {
             guard(rights.canReview, "Leave approver access required");
             const result = await leaveAction(store, state, actor.userId, action, input);
