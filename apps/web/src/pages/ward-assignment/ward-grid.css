@@ -1,0 +1,556 @@
+.ward-workbook-header,
+.ward-workbook-title,
+.ward-workbook-actions,
+.ward-edit-tools,
+.ward-tool-group {
+  display: flex;
+  align-items: center;
+}
+
+.ward-workbook-header {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.ward-workbook-title,
+.ward-workbook-actions {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.ward-workbook-title {
+  column-gap: 0.6rem;
+}
+
+.ward-edit-tools {
+  min-width: 0;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+}
+
+.ward-tool-group + .ward-tool-group {
+  margin-inline-start: 0.375rem;
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 0.375rem;
+}
+
+@media (max-width: 640px) {
+  .ward-workbook-header {
+    padding: 0.4rem;
+  }
+
+  .ward-workbook-actions,
+  .ward-workbook-title {
+    gap: 0.125rem;
+  }
+
+  .ward-workbook-actions button,
+  .ward-workbook-actions a,
+  .ward-tool-group button {
+    padding-inline: 0.375rem;
+  }
+
+  .ward-workbook-actions button [data-icon="inline-start"],
+  .ward-workbook-actions a [data-icon="inline-start"] {
+    display: none;
+  }
+
+  .ward-edit-tools {
+    gap: 0.1rem 0.375rem;
+    padding-inline: 0.4rem;
+  }
+
+  .ward-tool-group + .ward-tool-group {
+    margin-inline-start: 0;
+    padding-inline-start: 0.25rem;
+  }
+}
+
+.ward-grid-scroll {
+  --ward-letter-row: 25px;
+  --ward-heading-row: calc(3 * var(--ward-row-height));
+
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+  scroll-padding-block-start: calc(var(--ward-letter-row) + var(--ward-heading-row));
+}
+
+.ward-grid-scroll[data-theme="light"] {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.ward-grid-scroll[data-native] {
+  --ward-heading-row: 0px;
+
+  scroll-padding-block-start: calc(var(--ward-letter-row) + var(--ward-native-frozen-height));
+}
+
+.ward-grid-scroll[data-resizing-column] {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.ward-cell-format-select {
+  min-height: 2rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--background);
+  padding-inline: 0.5rem;
+  color: var(--foreground);
+  font: inherit;
+}
+
+.ward-grid {
+  --ward-row-number: 42px;
+
+  width: max-content;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.ward-grid :is(th, td) {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ward-grid thead th {
+  position: sticky;
+  top: var(--ward-letter-row);
+  z-index: 6;
+  padding: 6px 8px;
+  background: var(--card);
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.ward-grid .ward-grid-letters th {
+  top: 0;
+  height: var(--ward-letter-row);
+  padding: 0 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.ward-grid .ward-grid-headings {
+  height: var(--ward-heading-row);
+}
+
+.ward-grid-heading-label {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.ward-grid-column-resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  width: 10px;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.ward-grid-column-resize:is(:hover, :focus-visible, [data-resizing]) {
+  border-inline-end: 2px solid var(--ring);
+  outline: none;
+}
+
+.ward-grid .ward-grid-row-number {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 4;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.ward-grid [data-freeze] {
+  position: sticky;
+  z-index: 2;
+}
+
+.ward-grid [data-freeze="edge"] {
+  border-inline-end-width: 2px;
+}
+
+.ward-grid thead :is([data-freeze], .ward-grid-row-number) {
+  z-index: 7;
+}
+
+.ward-grid tbody [data-freeze-row] {
+  position: sticky;
+  z-index: 4;
+}
+
+.ward-grid tbody [data-freeze-row]:is([data-freeze], .ward-grid-row-number) {
+  z-index: 5;
+}
+
+.ward-grid tbody td {
+  padding: 0;
+  background: var(--background);
+}
+
+.ward-grid tbody .ward-grid-group td {
+  height: var(--ward-row-height);
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.ward-grid-group-label {
+  position: sticky;
+  inset-inline-start: var(--ward-row-number);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 8px;
+  vertical-align: middle;
+}
+
+.ward-grid-edit-group-lead {
+  opacity: 0;
+}
+
+.ward-grid-group:hover .ward-grid-edit-group-lead,
+.ward-grid-edit-group-lead:focus-visible {
+  opacity: 1;
+}
+
+.ward-grid tbody .ward-grid-spacer td {
+  padding: 0;
+  border: 0;
+}
+
+.ward-grid tbody .ward-grid-detail {
+  height: var(--ward-row-height);
+}
+
+.ward-grid tbody th[data-active] {
+  background: linear-gradient(var(--accent), var(--accent)), var(--card);
+  color: var(--foreground);
+}
+
+.ward-grid-cell {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--ward-row-height) - 1px);
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.ward-grid tbody td[data-grid-row] {
+  user-select: none;
+}
+
+.ward-grid-cell:hover {
+  background: var(--accent);
+}
+
+.ward-grid td[data-field-color] .ward-grid-cell:hover {
+  background: transparent;
+}
+
+.ward-grid-chooser {
+  opacity: 0;
+}
+
+.ward-grid-source-value,
+.ward-grid-wrapped-value {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: calc((var(--ward-row-height) - 1px) / 2);
+}
+
+.ward-grid-source-value {
+  white-space: pre-line;
+}
+
+.ward-grid-scroll[data-native] .ward-grid-source-value {
+  line-height: 1.12;
+  max-block-size: round(down, 100%, 1lh);
+}
+
+.ward-grid-scroll:not([data-native]) .ward-grid-detail [data-review] {
+  color: var(--destructive);
+}
+
+.ward-grid-scroll[data-native] .ward-grid-detail [data-review] {
+  box-shadow: inset 0 -1px var(--destructive);
+}
+
+.ward-grid-doctor-details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  line-height: 15px;
+}
+
+.ward-grid-tags {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  gap: 2px;
+}
+
+.ward-grid-tag {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  padding-inline: 2px;
+  font-size: 10px;
+  line-height: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ward-grid-detail .ward-grid-doctor-details {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ward-grid-doctor-inline {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.ward-grid-doctor-details .ward-grid-doctor-inline > :first-child {
+  line-height: 12px;
+}
+
+.ward-grid-inline-leave {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ward-grid-detail .ward-grid-tags {
+  max-width: 58%;
+  max-height: calc(var(--ward-row-height) - 2px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1px 2px;
+}
+
+.ward-grid-detail .ward-grid-tag {
+  max-width: 100%;
+  font-size: clamp(8px, calc(var(--ward-row-height) * 0.375), 10px);
+  line-height: calc((var(--ward-row-height) - 3px) / 2);
+}
+
+.ward-grid-doctor-details :is(.ward-grid-source-value, .ward-grid-wrapped-value),
+.ward-grid[data-virtual]:not([data-source-format]) .ward-grid-wrapped-value {
+  display: block;
+  line-height: 15px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ward-grid-cell:hover .ward-grid-chooser,
+.ward-grid td[data-active] .ward-grid-chooser {
+  opacity: 1;
+}
+
+.ward-grid td[data-active] .ward-grid-cell,
+.ward-grid-cell:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+.ward-grid td[data-active] .ward-grid-cell {
+  touch-action: none;
+}
+
+.ward-grid td[data-grid-row]:not([data-freeze], [data-freeze-row]) {
+  position: relative;
+}
+
+.ward-grid-row-button {
+  width: 100%;
+  align-self: stretch;
+  cursor: pointer;
+}
+
+.ward-grid-row-resize {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 7px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: row-resize;
+  touch-action: none;
+}
+
+.ward-grid-row-resize:hover {
+  border-block-end: 2px solid var(--ring);
+}
+
+.ward-grid td[data-grid-row] > .ward-grid-cell {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ward-grid td[data-text-spill] > button.ward-grid-cell {
+  overflow: visible;
+}
+
+.ward-grid td[data-text-spill]:not([data-freeze], [data-freeze-row]) {
+  z-index: 1;
+}
+
+.ward-grid td[data-text-spill][data-freeze]:not([data-freeze-row]) {
+  z-index: 3;
+}
+
+.ward-grid td[data-text-spill][data-freeze-row][data-freeze] {
+  z-index: 6;
+}
+
+.ward-grid-spilled-text {
+  flex: 0 0 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ward-grid-source-title {
+  border-bottom: 1px solid var(--foreground);
+  background: var(--background);
+  padding: 10px 8px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.ward-grid-source-title span {
+  display: block;
+}
+
+.ward-grid-source-month {
+  padding-block: 3px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ward-grid[data-source-format] :is(th, td):not(.ward-grid-row-number) {
+  border-color: var(--foreground);
+}
+
+.ward-grid[data-source-format] .ward-grid-headings th {
+  text-align: center;
+  font-size: 15px;
+}
+
+.ward-grid[data-source-format] td .ward-grid-cell {
+  line-height: 1.16;
+  text-align: inherit;
+}
+
+.ward-grid tbody td[data-range] .ward-grid-cell {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.ward-grid[data-source-format] td[data-source-align="center"] .ward-grid-cell {
+  justify-content: center;
+}
+
+.ward-grid[data-source-format] td[data-source-align="right"] .ward-grid-cell {
+  justify-content: flex-end;
+}
+
+.ward-grid[data-source-format] td[data-source-vertical-align="top"] .ward-grid-cell {
+  align-items: flex-start;
+}
+
+.ward-grid[data-source-format] td[data-source-vertical-align="bottom"] .ward-grid-cell {
+  align-items: flex-end;
+}
+
+.ward-grid[data-source-format] .ward-grid-group td {
+  height: 27px;
+}
+
+.ward-grid td[data-active] .ward-grid-edit {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.ward-grid-choice-list {
+  position: fixed;
+  z-index: 30;
+  overflow: auto;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.ward-workbook-tab {
+  border-right: 1px solid var(--border);
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.ward-workbook-tab:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.ward-workbook-tab[aria-selected="true"] {
+  border-bottom-color: var(--foreground);
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.ward-workbook-tab:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}

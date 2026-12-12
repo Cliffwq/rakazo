@@ -1042,12 +1042,25 @@ model SpaceMember {
   aiDataConsents AiDataConsent[]
   modelRoleChoices SpaceModelRoleChoice[]
   settingOverrides SpaceSettingOverride[]
+  wardDirectory    WardDirectory?
   threadReads      ThreadRead[]
 
   @@unique([spaceId, userId])
   @@index([organizationId, userId])
   @@index([userId, createdAt])
   @@map("space_members")
+}
+
+model WardDirectory {
+  id          String      @id @default(cuid())
+  spaceId     String
+  userId      String
+  spaceMember SpaceMember @relation(fields: [spaceId, userId], references: [spaceId, userId], onDelete: Cascade)
+  revision    Int
+  content     Json
+
+  @@unique([spaceId, userId])
+  @@map("ward_directories")
 }
 
 model Invitation {

@@ -91,6 +91,11 @@ const DoctorCallRequestsPage = lazyComponent(() =>
 const ManagerCallRequestsPage = lazyComponent(() =>
   import("./pages/CallRequests").then((module) => module.ManagerCallRequestsPage),
 );
+const WardAssignmentReviewPage = lazyComponent(() =>
+  import("./pages/ward-assignment/review/WardAssignmentReviewPage").then(
+    (module) => module.WardAssignmentReviewPage,
+  ),
+);
 const BoardPage = lazyComponent(() =>
   import("./pages/space/Board").then((module) => module.BoardPage),
 );
@@ -432,6 +437,7 @@ function SessionApp() {
                   <Route path="/app/artifacts" element={<ArtifactsPage />} />
                   <Route path="/app/artifacts/:artifactId" element={<ArtifactsPage />} />
                   <Route path="/app/call-requests" element={<ManagerCallRequestsPage />} />
+                  <Route path="/app/ward-assignment/*" element={<WardAssignmentReviewPage />} />
                   <Route path="/app/x/:linkId" element={<NavLinkPage />} />
                 </Route>
               </Route>

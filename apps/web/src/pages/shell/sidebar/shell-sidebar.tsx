@@ -10,7 +10,7 @@ import {
   InputGroupInput,
   Sidebar,
 } from "@rakazo/ui-web";
-import { ListChecks, Search, SlidersHorizontal } from "lucide-react";
+import { ListChecks, Search, SlidersHorizontal, Table2 } from "lucide-react";
 import type { ReactNode, Ref, UIEvent } from "react";
 import { useState } from "react";
 import { PasskeyOffer } from "../../../components/account/PasskeyOffer";
@@ -316,22 +316,28 @@ export function ShellSidebar({
         <div className={mini ? "hidden" : "contents"}>
           <PasskeyOffer />
         </div>
-        {openCallRequests && (
-          <Button
-            variant="ghost"
-            size={mini ? "icon" : "lg"}
-            className={
-              mini ? "mx-auto shrink-0" : "mx-2.5 shrink-0 justify-start gap-2.5 font-normal"
-            }
-            aria-label={t`Call requests`}
-            onClick={() => {
-              setMobileOpen(false);
-              openCallRequests();
-            }}
-          >
-            <ListChecks className="text-muted-foreground" strokeWidth={1.75} />
-            {!mini && <Trans>Call requests</Trans>}
-          </Button>
+        {[
+          { open: () => navigate("/app/ward-assignment"), label: t`Ward assignment`, Icon: Table2 },
+          { open: openCallRequests, label: t`Call requests`, Icon: ListChecks },
+        ].map(({ open, label, Icon }) =>
+          open ? (
+            <Button
+              key={label}
+              variant="ghost"
+              size={mini ? "icon" : "lg"}
+              className={
+                mini ? "mx-auto shrink-0" : "mx-2.5 shrink-0 justify-start gap-2.5 font-normal"
+              }
+              aria-label={label}
+              onClick={() => {
+                setMobileOpen(false);
+                open();
+              }}
+            >
+              <Icon className="text-muted-foreground" strokeWidth={1.75} />
+              {!mini && label}
+            </Button>
+          ) : null,
         )}
         <ShellSidebarFooter
           mini={mini}

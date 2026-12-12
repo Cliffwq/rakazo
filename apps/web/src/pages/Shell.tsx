@@ -9,13 +9,14 @@ import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 import type { Ref } from "react";
 import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { CallCard } from "../components/call/CallCard";
 import { IncomingCall } from "../components/call/IncomingCall";
 import { PageViewHost } from "../components/pages/PageViewHost";
 import { authClient } from "../lib/auth/auth";
 import { toolActivityPreference } from "../lib/chat/tool-activity-preference";
 import { composerEnterToSendPreference } from "../lib/composer/composer-enter-to-send-pref";
+import { openDraftFileHandoff } from "../lib/composer/draft-file-handoff";
 import { usePagesForChat } from "../lib/pages/pages";
 import { desktopBridge } from "../lib/platform/desktop";
 import { usePreloadRecoveryState } from "../lib/platform/preload-recovery";
@@ -97,6 +98,7 @@ export function ShellPage() {
 
 function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement> }) {
   const { botId, groupId } = useParams();
+  const { state: navigationState } = useLocation();
   const [shellSpaceId] = useState(selectedSpaceId);
   const [rpc] = useState(() => createSpaceRpc(shellSpaceId));
   const session = authClient.useSession();
@@ -504,6 +506,13 @@ function SpaceShell({ sidebarScrollRef }: { sidebarScrollRef: Ref<HTMLDivElement
     clearReadBoundary: read.clearReadBoundary,
     flushPendingBrowserNotifications,
   });
+  const attachToDraft = composer.onAttachmentPick;
+  const activeBot = active?.id;
+  const openSpace = bootstrapMe?.spaceId;
+  useEffect(() => {
+    if (!userId || !openSpace || !botId || groupId || activeBot !== botId) return;
+    openDraftFileHandoff(navigationState, { userId, spaceId: openSpace, botId }, attachToDraft);
+  }, [activeBot, attachToDraft, botId, groupId, navigationState, openSpace, userId]);
   const { sending, sendError, stopRun } = composer;
   const routineList = useRoutineList({
     rpc,
